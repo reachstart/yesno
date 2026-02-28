@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Question for You...</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; 
+            font-family: sans-serif;
+            background-color: #fff0f3;
+        }
+
+        h1 { color: #ff4d6d; text-align: center; }
+
+        /* This container keeps the buttons together at the start */
+        .btn-wrapper {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 150px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgb(255, 0, 43);
+        }
+
+        #yesBtn { background-color: #000000; color: white; }
+
+        #noBtn {
+            background-color: #ff0a0a;
+            color: white;
+            position: relative; /* Starts relative to the Yes button */
+            transition: all 0.2s ease;
+            z-index: 999;
+        }
+
+        .watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.8rem;
+            color: rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Do you love me? ❤️</h1>
+
+    <div class="btn-wrapper">
+        <button id="yesBtn" onclick="sendToYoutube()">No</button>
+        <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">Yes</button>
+    </div>
+
+    <div class="watermark">By Reach</div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            
+            // Change position to absolute ONLY after the first interaction
+            btn.style.position = 'absolute';
+
+            // Calculate random coordinates
+            // We use -100 to make sure it doesn't go off the right/bottom edge
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function sendToYoutube() {
+            window.location.href = "https://youtu.be/m_XUClQCOUc?si=Osg0Imex2q3nVo7p"; 
+        }
+    </script>
+
+</body>
+</html>
